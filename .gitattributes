@@ -1,0 +1,12 @@
+# Preserve byte-level hashes used by the frozen experiment protocols.
+experiments/*.py -text diff=python
+experiments/*.cu -text
+theory/beam*.md -text
+paper/beam_control/** -text
+results/**/*.csv -text
+*.npz binary
+*.pt binary
+*.zip binary
+*.pdf binary
+*.pptx binary
+*.png binary

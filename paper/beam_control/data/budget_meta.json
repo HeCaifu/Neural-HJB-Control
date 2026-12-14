@@ -1,0 +1,36 @@
+{
+  "command": [
+    "experiments/compare.py",
+    "--beam-budget-audit",
+    "--out",
+    "results/windows_ryzen7h260_cpu/20261213_beam_budget_audit_v1"
+  ],
+  "python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:16:45) [MSC v.1942 64 bit (AMD64)]",
+  "numpy": "2.4.3",
+  "os": "Windows-11-10.0.26300-SP0",
+  "seed_start": 7813901,
+  "seed_stride": 1009,
+  "n": 32764,
+  "training_seed": 194,
+  "note": "Archived trials only. Normal approximation, Bonferroni over ten contrasts.",
+  "inputs": {
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part0/N_128_0_0.npz": "d9384c22457e1c69ed678735afc307213574d54934aabdcf2ee4dcba9ce1acf6",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part0/M_128_2_0.npz": "6e26b75a411cd6a46104950f166a8e979143037d72b0e06e19c14b246f82109c",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part0/N_512_0_0.npz": "e3696982acd9dbf9ddff8fa691049f4b74d0cf61cf53dd2bf59fb5043d173976",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part0/M_512_2_0.npz": "ac06205d0f3479c782d68cb1ed6593770d8ee2e292ad10a81489521aa0def3c2",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part1/N_128_0_0.npz": "4725eb56897c24b1e1c348eea7a90c65900e73e85e1b5404119837c552c0046a",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part1/M_128_2_0.npz": "2646677937c53ee9fa0b4a424ec043b20067b3f2decf4c8d9ceff676c1878ca9",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part1/N_512_0_0.npz": "408a1ec787b9d8c04908ac2969457ad7856841d3af4a65d68ad66c48cc510f06",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part1/M_512_2_0.npz": "c4cfffc9612020ff9941b825fc51188ab713baf8a2d7f89e2721ec20d4a245a5",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part2/N_128_0_0.npz": "ab66c531b77221da47b1c948276d4e46e38a947fb6cc6c54ee891e2e927ecff3",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part2/M_128_2_0.npz": "11b78238e2aa520ac204fa78eb6fefd476be1bb84f3416a54072b065de55cb5b",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part2/N_512_0_0.npz": "dc618ae4cd113d7d21eec5ccacb657a260af1190b61a6373302350627b7158b8",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part2/M_512_2_0.npz": "79d9dadd863afd4af3e082eaddb99cd83055275ab0828f632a9d8d952e78debb",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part3/N_128_0_0.npz": "78f75ac4d671d574ef16dfc80d94fdf0157e75bee6920926285ed2d936606ff5",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part3/M_128_2_0.npz": "c99a4f9d1586640323f8f4373512644a3dd86dca75400ed8648f3485385de9bd",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part3/N_512_0_0.npz": "30afba682515d580236cf43b4cea5c506b523d3691e956b841315a5c3fbeae79",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/part3/M_512_2_0.npz": "879fc4f97813de6cdbf0e88a2aca9683eddb4ca33a9a425a975d68c6c35e22ee",
+    "results/windows_rtx5060laptop_cuda128/20261213_beam_equal_v1/test/scores.csv": "22c7bdf49599da6503c00c81e263884ab95f3821560aeeeef72ef41342b1630b",
+    "experiments/beam_budget_audit.py": "284599915196b88950d9c066b4b74b1870ab1bbbe2bd955bcd6ea35052a17d1c"
+  }
+}

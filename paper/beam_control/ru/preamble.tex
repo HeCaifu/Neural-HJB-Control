@@ -1,0 +1,91 @@
+% !TeX program = xelatex
+% Build from this directory. The figures are supplied as vector PDF files.
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fontspec}
+\setmainfont{Times New Roman}
+\newfontfamily\hei{Arial}
+\newfontfamily\eng{Times New Roman}
+\usepackage{graphicx}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\def\baselinestretch{1.03}
+\setlength\textwidth{168mm}
+\setlength\textheight{247mm}
+\setlength\oddsidemargin{\dimexpr21mm-1in}
+\setlength\evensidemargin{\oddsidemargin}
+\setlength\topmargin{\dimexpr13mm-1in}
+\setlength\headheight{16pt}
+\setlength\headsep{16pt}
+\setlength\footskip{27pt}
+\setlength\parindent{1.35em}
+\setlength\parskip{2pt plus 0.5pt}
+\setlength\emergencystretch{6em}
+\linespread{1.05}
+\raggedbottom
+\definecolor{ink}{HTML}{132E41}
+\definecolor{teal}{HTML}{006B64}
+\definecolor{muted}{HTML}{475D6A}
+\definecolor{line}{HTML}{B5C8CC}
+\newcommand{\runhead}{Нейросетевой решатель HJB для гибкой балки}
+\makeatletter
+\def\ps@beam{\def\@oddhead{\vbox{\hbox to\textwidth{\hei\fontsize{9.1}{12}\selectfont\color{muted}Стохастическое управление\hfill\runhead}\vskip5pt\color{line}\hrule height .45pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\hei\fontsize{9}{11}\selectfont\color{muted}Гибкая балка с четырьмя точками подвеса\hfil\eng\large\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{beam}
+\IfFontExistsTF{Microsoft YaHei}{\newfontfamily\han{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]}{\IfFontExistsTF{PingFang SC}{\newfontfamily\han{PingFang SC}}{\newfontfamily\han{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}}
+\makeatletter
+\def\ps@titlebeam{%
+  \ps@beam
+  \def\@oddhead{\vbox to\headheight{\vss\offinterlineskip
+    \hbox to\textwidth{\hfil\hei\bfseries\color{ink}\fontsize{10}{12}\selectfont\paperuniversity\hfil}%
+    \vskip4pt
+    \hbox to\textwidth{\hfil\hei\color{muted}\fontsize{9.2}{11}\selectfont\paperdepartment\hfil}%
+    \vskip6pt\color{line}\hrule height .45pt}}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\newcommand{\paperinfo}[4]{%
+  \gdef\paperuniversity{#1}\gdef\paperdepartment{#2}%
+  \thispagestyle{titlebeam}%
+  \par\vskip4pt
+  {\hei\fontsize{11}{13}\selectfont #3\par}%
+  {\hei\color{muted}\fontsize{9.8}{12}\selectfont #4\par}}
+\newcommand{\Sec}[1]{\par\noindent{\hei\bfseries\raggedright\color{ink}\fontsize{14.5}{18}\selectfont #1\par}\nobreak\vskip5pt}
+\newcommand{\Sub}[1]{\par\vskip6pt\noindent{\hei\bfseries\raggedright\color{teal}\fontsize{11.4}{15}\selectfont #1\par}\nobreak\vskip1pt}
+\newcommand{\captext}[1]{\par\noindent{\hei\fontsize{9.2}{14}\selectfont\color{muted}#1\par}\nobreak\vskip3pt}
+\newcommand{\Fig}[3]{\par\vskip6pt\noindent\begin{minipage}{\linewidth}\rightskip=0pt plus 2em\centerline{\includegraphics[width=#2\linewidth]{figures/#1.pdf}}\vskip3pt\captext{#3}\end{minipage}\par}
+\newcommand{\tabtitle}[1]{\par\vskip5pt\noindent{\hei\bfseries\fontsize{10}{14}\selectfont\color{ink}#1\par}\nobreak\vskip3pt}
+\newenvironment{tab}[1]{\par\begingroup\centering\fontsize{9.8}{12}\selectfont\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.5pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\hline}{\hline\end{tabular*}\par\endgroup\vskip4pt}
+\newcommand{\para}[1]{\par\noindent{\hei\bfseries\color{ink}#1}\enspace}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\argmin}{\mathop{\rm arg\,min}}
+\makeatletter
+\let\URLpercent\@percentchar
+\makeatother
+\newcommand{\paperdest}[1]{\raisebox{15pt}[0pt][0pt]{\special{pdf:dest (#1) [@thispage /XYZ null @ypos null]}}}
+\newcommand{\paperjump}[2]{\mbox{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /Dest (#1) >>}{\color{teal}#2}\special{pdf:eann}}}
+\newcommand{\ct}[1]{\mbox{\eng\fontsize{9.3}{11}\selectfont\bfseries\color{teal}[#1]}}
+\newcommand{\backreftext}[1]{\hspace{.6em}\mbox{\hei\fontsize{8.6}{10}\selectfont\color{muted}см. #1}}
+\newcommand{\link}[2]{\mbox{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >> >>}{\color{teal}#2}\special{pdf:eann}}}
+\newcommand{\doi}[1]{\link{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\bib}[2]{\par\begingroup\eng\fontsize{9.65}{12.1}\selectfont\raggedright\hangindent=24pt\hangafter=1\noindent\makebox[24pt][l]{\textcolor{teal}{[#1]}}#2\par\endgroup\vskip4pt}
+\begin{document}
+\tolerance=1800
+\rightskip=0pt plus 1.6em
+\pretolerance=500
+\interdisplaylinepenalty=10000
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}

@@ -1,0 +1,70 @@
+{
+  "command": "python experiments/compare.py --lift-limits --trial results/windows_ryzen7h260_cpu/20261213_lift_hybrid_n16_v1/trial --grid results/windows_ryzen7h260_cpu/20261213_lift_cert_s16_p4096_v1/tight33 --out results/windows_ryzen7h260_cpu/20261213_lift_limits_n16_p4096_v1",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26300-SP0",
+  "seeds": [
+    113,
+    227,
+    331
+  ],
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "sources": {
+    "lift_limits.py": "e229986ac470086bc0dc94f11f7f9c286bbd09080256efe1b051680b712a5232",
+    "beam_stage1.py": "9c9fdc4c6eb830f47614deb077843c7d1cc23840843e306af358f0e7713784b0",
+    "beam_stage2.py": "5f329af0e18ddd3169c8e751e85514d1e7168d04e6b6c7566fe4d7d30576a210"
+  },
+  "rows": [
+    {
+      "case": "mild",
+      "paths": 4096,
+      "seed": 964703,
+      "hash": "c4df3be7c8a91137bc56e5067f6faad6b0d4274091772782a31a5c3b237c039e",
+      "mean_net": 0.010664035212129592,
+      "mean_dual": 0.010661986961184363,
+      "max_extra_pct_est": 0.019207090979023178,
+      "max_extra_pct_upper": 0.028436813472630613,
+      "impossible": 0,
+      "undecided": 0,
+      "lp_count": 187,
+      "impossible_pct": 0.0,
+      "impossible_pct_lower": 0.0,
+      "min_cert": null,
+      "elapsed_s": 1.0660242999729235
+    },
+    {
+      "case": "middle",
+      "paths": 4096,
+      "seed": 964703,
+      "hash": "5c769fff2417595e3783b6b9bf8dd218008188e4e91a53aa49c5357ea3095afb",
+      "mean_net": 0.047876957126535856,
+      "mean_dual": 0.04783616868988391,
+      "max_extra_pct_est": 0.08519429617078744,
+      "max_extra_pct_upper": 0.09769212744436481,
+      "impossible": 0,
+      "undecided": 0,
+      "lp_count": 929,
+      "impossible_pct": 0.0,
+      "impossible_pct_lower": 0.0,
+      "min_cert": null,
+      "elapsed_s": 4.702356000023428
+    },
+    {
+      "case": "tight",
+      "paths": 4096,
+      "seed": 964703,
+      "hash": "25906a0c7d2d7a23576b44f5d3b2fb77de0384a4b88d6f82021a881e37bb06fd",
+      "mean_net": 0.3764594096339762,
+      "mean_dual": 0.3761208185009794,
+      "max_extra_pct_est": 0.08994094033298872,
+      "max_extra_pct_upper": 0.10174093069874401,
+      "impossible": 2341,
+      "undecided": 0,
+      "lp_count": 1023,
+      "impossible_pct": 57.1533203125,
+      "impossible_pct_lower": 55.49032862721979,
+      "min_cert": 6.114792174369277e-06,
+      "elapsed_s": 4.265959999989718
+    }
+  ]
+}

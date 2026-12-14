@@ -1,0 +1,82 @@
+% !TeX program = xelatex
+% Build from this directory. The figures are supplied as vector PDF files.
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fontspec}
+\IfFontExistsTF{SimSun}{\setmainfont{SimSun}[BoldFont=Microsoft YaHei Bold]\newfontfamily\hei{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]}{\IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}\newfontfamily\hei{PingFang SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\newfontfamily\hei{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}}
+\IfFontExistsTF{Times New Roman}{\newfontfamily\eng{Times New Roman}}{\newfontfamily\eng{Latin Modern Roman}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength\textwidth{162mm}
+\setlength\textheight{243mm}
+\setlength\oddsidemargin{\dimexpr24mm-1in}
+\setlength\evensidemargin{\oddsidemargin}
+\setlength\topmargin{\dimexpr13mm-1in}
+\setlength\headheight{16pt}
+\setlength\headsep{16pt}
+\setlength\footskip{27pt}
+\setlength\parindent{2em}
+\setlength\parskip{2pt plus 0.5pt}
+\setlength\emergencystretch{1.6em}
+\linespread{1.24}
+\raggedbottom
+\definecolor{ink}{HTML}{132E41}
+\definecolor{teal}{HTML}{006B64}
+\definecolor{muted}{HTML}{475D6A}
+\definecolor{line}{HTML}{B5C8CC}
+\newcommand{\runhead}{柔性载荷运输的神经 HJB 控制}
+\makeatletter
+\def\ps@beam{\def\@oddhead{\vbox{\hbox to\textwidth{\hei\fontsize{9.1}{12}\selectfont\color{muted}随机分析与最优控制\hfill\runhead}\vskip5pt\color{line}\hrule height .45pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\hei\fontsize{9}{11}\selectfont\color{muted}四吊点悬吊梁\quad 净空、张力与在线计算\hfil\eng\large\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{beam}
+\makeatletter
+\def\ps@titlebeam{%
+  \ps@beam
+  \def\@oddhead{\vbox to\headheight{\vss\offinterlineskip
+    \hbox to\textwidth{\hfil\hei\bfseries\color{ink}\fontsize{10}{12}\selectfont\paperuniversity\hfil}%
+    \vskip4pt
+    \hbox to\textwidth{\hfil\hei\color{muted}\fontsize{9.2}{11}\selectfont\paperdepartment\hfil}%
+    \vskip6pt\color{line}\hrule height .45pt}}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\newcommand{\paperinfo}[4]{%
+  \gdef\paperuniversity{#1}\gdef\paperdepartment{#2}%
+  \thispagestyle{titlebeam}%
+  \par\vskip4pt
+  {\hei\fontsize{11}{13}\selectfont #3\par}%
+  {\hei\color{muted}\fontsize{9.8}{12}\selectfont #4\par}}
+\newcommand{\Sec}[1]{\par\noindent{\hei\bfseries\color{ink}\fontsize{15.4}{22}\selectfont #1\par}\nobreak\vskip5pt}
+\newcommand{\Sub}[1]{\par\vskip6pt\noindent{\hei\bfseries\color{teal}\fontsize{11.9}{17}\selectfont #1\par}\nobreak\vskip1pt}
+\newcommand{\captext}[1]{\par\noindent{\hei\fontsize{9.2}{14}\selectfont\color{muted}#1\par}\vskip3pt}
+\newcommand{\Fig}[3]{\par\vskip6pt\centerline{\includegraphics[width=#2\linewidth]{figures/#1.pdf}}\vskip3pt\captext{#3}}
+\newcommand{\tabtitle}[1]{\par\vskip5pt\noindent{\hei\bfseries\fontsize{10}{14}\selectfont\color{ink}#1\par}\vskip3pt}
+\newenvironment{tab}[1]{\par\begingroup\centering\fontsize{10}{13.1}\selectfont\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{4pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\hline}{\hline\end{tabular*}\par\endgroup\vskip4pt}
+\newcommand{\para}[1]{\par\noindent{\hei\bfseries\color{ink}#1}\enspace}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\argmin}{\mathop{\rm arg\,min}}
+\makeatletter
+\let\URLpercent\@percentchar
+\makeatother
+\newcommand{\paperdest}[1]{\raisebox{15pt}[0pt][0pt]{\special{pdf:dest (#1) [@thispage /XYZ null @ypos null]}}}
+\newcommand{\paperjump}[2]{\mbox{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /Dest (#1) >>}{\color{teal}#2}\special{pdf:eann}}}
+\newcommand{\ct}[1]{\mbox{\eng\fontsize{9.3}{11}\selectfont\bfseries\color{teal}[#1]}}
+\newcommand{\backreftext}[1]{\hspace{.6em}\mbox{\hei\fontsize{8.6}{10}\selectfont\color{muted}见 #1}}
+\newcommand{\link}[2]{\mbox{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >> >>}{\color{teal}#2}\special{pdf:eann}}}
+\newcommand{\doi}[1]{\link{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\bib}[2]{\par\begingroup\eng\fontsize{9.7}{12.2}\selectfont\raggedright\hangindent=24pt\hangafter=1\noindent\makebox[24pt][l]{\textcolor{teal}{[#1]}}#2\par\endgroup\vskip4pt}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
